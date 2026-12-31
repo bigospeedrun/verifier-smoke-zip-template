@@ -227,9 +227,15 @@ def main():
             write_result('> [!WARNING]\n> **Your files are unpacked, but this repository is private,** so the verifier cannot read it. '
                          f'Make it public in Settings, and upload the zip again.\n>\n> {count}')
         else:
-            link = FORM + '?' + urlencode({'template': 'lean-submission.yml', 'repository': os.environ['REPOSITORY_URL'], 'commit': sha, **fill})
-            write_result(f'> [!TIP]\n> **Your proof is ready to send.** [Open the form]({link}). Check the problem and the bound, and send it.\n>\n'
-                         f'> {count} Commit: `{sha}`')
+            # GitHub fills in text fields from the link, but not the list of problems. So the result names the problem.
+            query = {'template': 'lean-submission.yml', 'repository': os.environ['REPOSITORY_URL'], 'commit': sha}
+            if 'bound' in fill:
+                query['bound'] = fill['bound']
+            if len(fill) == 2:
+                query['title'] = f"[Lean submission] {fill['problem']} {fill['bound']}"
+            problem = f"the problem `{fill['problem']}`" if 'problem' in fill else 'your problem'
+            write_result(f'> [!TIP]\n> **Your proof is ready to send.** [Open the form]({FORM}?{urlencode(query)}). In the form, choose {problem}, '
+                         f'{"check" if "bound" in fill else "write"} the bound, and press **Create**.\n>\n> {count} Commit: `{sha}`')
         commit('Write the link to the form')
     git('push', '-q', 'origin', 'HEAD:refs/heads/' + os.environ['BRANCH'])
     return 0 if reason is None else 1
