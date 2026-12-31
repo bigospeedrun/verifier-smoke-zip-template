@@ -1,0 +1,35 @@
+name: Lean proof submission
+description: Submit a pinned proof for a bound that beats the best Lean Verified result on the board
+title: '[Lean submission] '
+body:
+  - type: markdown
+    attributes:
+      value: Current records and boards for each problem are on [bigospeedrun.com](https://bigospeedrun.com).
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options: [dft, 3sum, apsp, average-sensitivity, catalan, subset-sum, snaky, heilbronn-triangle, directed-sssp, prime-gaps, 3sat, unit-distance-grid, matroid-prophet, van-der-waerden, critical-line-zeros, contingency-tables, union-closed, matrix-multiplication]
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/OWNER/REPO
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA
+      placeholder: Full 40-character lowercase commit SHA
+    validations:
+      required: true
+  - type: input
+    id: bound
+    attributes:
+      label: Bound
+      placeholder: 'Reduced exact rational, such as 1999/1000 (directed-sssp: D ; T, such as n log^3/4 ; n log^11/12) (dft rate: sqrtloglog:C, such as sqrtloglog:168/25) (dft k: loglogpow:K, or loglogpow:K+ for every K+e, such as loglogpow:5/2+) (contingency-tables: A*d^p, such as 150000*d^5; A alone means p = 17) (matrix-multiplication: n^9/4 alone or with one factor, such as n^9/4 log^1.5)'
+    validations:
+      required: true
