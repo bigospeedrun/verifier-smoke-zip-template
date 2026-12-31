@@ -1,6 +1,8 @@
 <!-- result start -->
-> [!NOTE]
-> No zip yet. The result of your upload shows here.
+> [!CAUTION]
+> **The zip was not accepted:** it has no file `Submission.lean`. It has `my-proof/submission.lean`: write the name with a capital S.
+>
+> The files of your last upload did not change. Correct the zip and upload it again.
 <!-- result end -->
 
 # Send a Lean proof to Big O Speedrun as one zip
