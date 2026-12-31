@@ -1,8 +1,8 @@
 <!-- result start -->
-> [!CAUTION]
-> **The zip was not accepted:** it has no file `Submission.lean`. It has `my-proof/submission.lean`: write the name with a capital S.
+> [!TIP]
+> **Your proof is ready to send.** [Open the form](https://github.com/bigospeedrun/verifier/issues/new?template=lean-submission.yml&repository=https%3A%2F%2Fgithub.com%2Fbigospeedrun%2Fverifier-smoke-zip-template&commit=6b748275b30f74462f3528419845b08edc7dbb40&bound=n%5E9%2F4+log%5E2&title=%5BLean+submission%5D+matrix-multiplication+n%5E9%2F4+log%5E2). In the form, choose the problem `matrix-multiplication`, check the bound, and press **Create**.
 >
-> The files of your last upload did not change. Correct the zip and upload it again.
+> Lean files: 3. Other files that were left out: 1. Commit: `6b748275b30f74462f3528419845b08edc7dbb40`
 <!-- result end -->
 
 # Send a Lean proof to Big O Speedrun as one zip
