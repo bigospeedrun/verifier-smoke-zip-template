@@ -1,0 +1,26 @@
+# Unpacks an uploaded zip into normal files, so that the Big O Speedrun verifier can read them.
+# It reads the zip as data only: nothing from the zip is run.
+name: Unpack the zip
+on:
+  push:
+    branches: ['**']
+    paths: ['*.zip', '*.ZIP']
+permissions:
+  contents: write
+concurrency:
+  group: unpack-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  unpack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.ref }}
+      - name: Unpack, commit and write the form link
+        env:
+          BRANCH: ${{ github.ref_name }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: python3 -I .github/unpack.py
