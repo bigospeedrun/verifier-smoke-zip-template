@@ -1,6 +1,8 @@
 <!-- result start -->
-> [!NOTE]
-> No zip yet. The result of your upload shows here.
+> [!TIP]
+> **Your proof is ready to send.** [Open the form](https://github.com/bigospeedrun/verifier/issues/new?template=lean-submission.yml&repository=https%3A%2F%2Fgithub.com%2Fbigospeedrun%2Fverifier-smoke-zip-template&commit=ff7e781358ea9fa4386f4697e354475ad56b6622&problem=matrix-multiplication&bound=n%5E9%2F4+log%5E2). Check the problem and the bound, and send it.
+>
+> Lean files: 3. Other files that were left out: 1. Commit: `ff7e781358ea9fa4386f4697e354475ad56b6622`
 <!-- result end -->
 
 # Send a Lean proof to Big O Speedrun as one zip
